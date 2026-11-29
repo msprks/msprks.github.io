@@ -600,6 +600,10 @@ button.info-link {
   padding-bottom: 1em;
 }
 
+.exhibition-page :is(.exhibition-gallery, .vertical-exhibition-gallery) figure:has(img) figcaption {
+  color: #000;
+}
+
 .caption-following-line {
   display: inline-block;
   margin-top: 0.4em;
@@ -754,7 +758,7 @@ button.info-link {
 }
 
 .homepage-exhibition + .caption,
-.homepage-static + .caption {
+.homepage-exhibition-portrait > .caption {
   margin-top: 0.75em;
   font-size: var(--caption-size);
 }
@@ -766,12 +770,7 @@ button.info-link {
 
 .homepage-exhibition-portrait {
   width: 70%;
-  margin-left: 15%;
-}
-
-.homepage-exhibition-portrait + .caption {
-  width: 70%;
-  margin-left: 15%;
+  margin: 0 auto 4.5rem;
 }
 
 .homepage-pair {
@@ -1642,8 +1641,6 @@ button.info-link {
     text-align: left;
   }
 
-  .homepage-exhibition-portrait,
-  .homepage-exhibition-portrait + .caption,
   .slidevert,
   .exhibition-gallery figure:has(.slidevert) {
     width: 90%;
@@ -2197,8 +2194,7 @@ body:not(.projects-page) img.site-portrait {
   margin-inline: auto;
 }
 body .vertical-exhibition-gallery figure:has(.site-portrait),
-body .homepage-exhibition-portrait,
-body .homepage-exhibition-portrait + .caption {
+body .homepage-exhibition-portrait {
   width: 70%;
   margin-inline: auto;
   padding-inline: 0;
@@ -2239,6 +2235,18 @@ body .homepage-pair img.site-portrait {
   height: auto;
   object-fit: contain;
   margin: 0;
+}
+
+.homepage-exhibition-portrait > .caption {
+  margin-bottom: 0;
+  color: #000;
+}
+
+@media screen and (min-width: 900px) {
+  html[data-navigation="side"] .homepage .homepage-exhibition-portrait {
+    /* Reserve space above the artwork and below it for the caption. */
+    width: min(70%, calc(max(0px, 100dvh - 8rem) * var(--portrait-ratio)));
+  }
 }
 
 /* Give homepage image groups more separation while keeping captions attached. */
