@@ -2237,6 +2237,50 @@ body .homepage-pair img.site-portrait {
   margin: 0;
 }
 
+.portrait-wall {
+  position: relative;
+}
+
+.portrait-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Fade the corrections before the canvas edges and the floor. */
+.rally-wall::after {
+  background:
+    radial-gradient(ellipse at 0 0, rgb(242 242 242 / 55%), transparent 82%)
+      0 0 / 48% 14% no-repeat,
+    radial-gradient(ellipse at 0 75%, rgb(242 242 242 / 55%), transparent 96%)
+      0 0 / 9% 93% no-repeat,
+    radial-gradient(ellipse at 32% 55%, rgb(242 242 242 / 55%), transparent 70%)
+      0 91% / 95% 15% no-repeat;
+}
+
+.hemming-wall::after {
+  background:
+    radial-gradient(ellipse at 0 0, rgb(245 245 245 / 55%), transparent 92%)
+      0 0 / 80% 14.5% no-repeat,
+    radial-gradient(ellipse at 0 74%, rgb(245 245 245 / 48%), transparent 94%)
+      0 0 / 11% 91% no-repeat,
+    linear-gradient(transparent 85.5%, rgb(245 245 245 / 36%) 89%, transparent 91%);
+}
+
+.snaked-wall::after {
+  background:
+    radial-gradient(ellipse at 0 0, rgb(244 244 244 / 55%), transparent 95%)
+      0 0 / 72% 16% no-repeat,
+    radial-gradient(ellipse at 100% 0, rgb(244 244 244 / 55%), transparent 95%)
+      100% 0 / 54% 16% no-repeat,
+    radial-gradient(ellipse at 0 75%, rgb(244 244 244 / 48%), transparent 94%)
+      0 0 / 8% 90% no-repeat,
+    radial-gradient(ellipse at 100% 65%, rgb(244 244 244 / 45%), transparent 95%)
+      100% 0 / 10% 90% no-repeat,
+    linear-gradient(transparent 77%, rgb(244 244 244 / 42%) 85%, transparent 90%);
+}
+
 .homepage-exhibition-portrait > .caption {
   margin-bottom: 0;
   color: #000;
