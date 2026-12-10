@@ -23,7 +23,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Keep artwork captions at their existing weight and rendering. */
+/* Use the same text rendering for artwork captions and About copy. */
+.about-intro .bio-summary,
+.info-content > p,
 .caption,
 .caption2,
 figcaption,
@@ -372,11 +374,13 @@ button.info-link {
 }
 
 .about-intro .bio-summary,
-.info-content > p {
-  font-family: inherit;
-  font-size: var(--caption-size) !important;
+.info-content > p,
+.caption2 {
+  color: grey;
+  font-family: sans-serif;
   line-height: 1.35;
   letter-spacing: normal;
+  word-spacing: normal;
   text-align: justify;
   text-justify: inter-word;
 }
@@ -679,11 +683,6 @@ button.info-link {
 .caption2 {
   margin-top: 0.75em;
   padding-bottom: 5em;
-  color: grey;
-  font-size: var(--caption-size);
-  line-height: 1.35;
-  text-align: justify;
-  text-justify: inter-word;
 }
 
 .other-project-pair {
@@ -1628,7 +1627,6 @@ button.info-link {
 
   .caption2 {
     padding-bottom: 3em;
-    text-align: left;
   }
 
   .other-project-pair {
@@ -1637,7 +1635,8 @@ button.info-link {
   }
 
   .about-intro .bio-summary,
-  .info-content > p {
+  .info-content > p,
+  .caption2 {
     text-align: left;
   }
 
