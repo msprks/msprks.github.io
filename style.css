@@ -2461,3 +2461,52 @@ html[data-navigation="top"] .exhibition-page .site-navigation .exhibition-text-n
     margin-top: 0;
   }
 }
+
+/* Painting views share the original caption links and their typography. */
+.painting-views {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .5em;
+  margin-top: 2em;
+}
+
+.painting-views a {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.painting-views a[aria-current="true"]:not(:hover, :focus-visible) {
+  color: black;
+}
+
+html[data-navigation="top"] .painting-views {
+  flex-direction: row;
+  margin: 0 0 0 auto;
+  gap: 1em;
+}
+
+.homepage #list:target {
+  scroll-margin-top: 100vh;
+}
+
+.homepage #list:target > :not(.caption:has(> .homepage-caption-link)) {
+  display: none;
+}
+
+.homepage #list:target > .caption {
+  margin: 0 0 1em;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.homepage #list:target .homepage-caption-link {
+  padding: 0;
+  text-align: right;
+  max-width: 100%;
+}
+
+.homepage #list:target .homepage-caption-link::after {
+  content: none;
+}
