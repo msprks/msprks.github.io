@@ -5,7 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>M.E. Sparks</title>
-    <link rel="stylesheet" href="style.css?v=20261129-portrait-walls">
+    <link rel="stylesheet" href="style.css?v=20261216-views">
     <link rel="shortcut icon" type="image/png" href="favicon.png"/>
     <script src="responsive-header.js?v=2" defer></script>
   </head>
@@ -19,11 +19,20 @@
         <!-- Video navigation temporarily hidden: <a href="video.html">video</a> -->
         <a href="otherprojects.html">projects</a>
         <a href="info.html">about</a>
+        <span class="painting-views" role="group" aria-label="Painting view">
+          <a href="#top" aria-label="Image view" title="Image view">
+            <svg width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="1" y="1" width="22" height="10"/>
+              <rect x="1" y="15" width="22" height="10"/>
+            </svg>
+          </a>
+          <a href="#list">index</a>
+        </span>
       </nav>
     </header>
     <div class="site-header-spacer"></div>
 
-    <div class="slide-container">
+    <div class="slide-container" id="list" tabindex="-1">
 
       <div class="homepage-exhibition"><img loading="eager" fetchpriority="high" decoding="async" class="slide homepage-image" alt="Perennial" src="images/exhibitions/aceart/web_02_aceart2-balanced.jpg" srcset="images/mobile/homepage/web_aceart2-balanced-640.jpg 640w, images/exhibitions/aceart/web_02_aceart2-balanced.jpg 1500w" sizes="(max-width: 899px) calc(100vw - 1.5rem), 800px"><a class="homepage-exhibition-link" href="aceart.html" aria-label="View Perennial exhibition">*</a></div>
       <div class="caption"><a class="homepage-caption-link" href="aceart.html"><em>Perennial</em>, 2025</a></div>
@@ -96,7 +105,7 @@
 
     </div>
     <div class="page-spacer"></div>
-    <script src="homepage-scroll.js?v=20261016-2"></script>
+    <script src="homepage-scroll.js?v=20261216-views"></script>
 
   </body>
 </html>

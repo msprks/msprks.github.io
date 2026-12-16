@@ -604,10 +604,6 @@ button.info-link {
   padding-bottom: 1em;
 }
 
-.exhibition-page :is(.exhibition-gallery, .vertical-exhibition-gallery) figure:has(img) figcaption {
-  color: #000;
-}
-
 .caption-following-line {
   display: inline-block;
   margin-top: 0.4em;
@@ -2356,8 +2352,11 @@ body .homepage-pair img.site-portrait {
 
 /* Enlarge full-desktop caption text without scaling its arrow or spacing. */
 @media screen and (min-width: 900px) {
+  html[data-navigation="side"] .painting-views a[href="#list"],
   html[data-navigation="side"] .homepage .homepage-caption-link {
     font-size: 14px;
+  }
+  html[data-navigation="side"] .homepage .homepage-caption-link {
     padding-left: 45px;
   }
   html[data-navigation="side"] .homepage .homepage-caption-link::after {
@@ -2460,4 +2459,130 @@ html[data-navigation="top"] .exhibition-page .site-navigation .exhibition-text-n
   .site-header-spacer + .exhibition-text:has(> .exhibition-text-media:first-child) {
     margin-top: 0;
   }
+}
+
+/* Painting views share the original caption links and their typography. */
+.painting-views {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1em;
+  margin-top: 2em;
+}
+
+.painting-views a {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.painting-views a[href="#list"] {
+  font-size: var(--caption-size);
+}
+
+.painting-views a[aria-current="true"]:not(:hover, :focus-visible) {
+  color: black;
+}
+
+html[data-navigation="top"] .painting-views {
+  flex-basis: 100%;
+  margin-top: 1.5em;
+}
+
+html[data-navigation="top"] .homepage > .site-header-spacer {
+  height: max(9.5rem, var(--compact-header-height, 0px));
+}
+
+html[data-navigation="top"] .homepage > .slide-container {
+  margin-top: 0;
+}
+
+/* Let the sidebar and the list scroll together on short screens. */
+html[data-navigation="side"] .homepage:has(#list:target) .top-bar {
+  position: relative;
+  inset: auto;
+  height: auto;
+  margin: .65rem 0 0 1.25rem;
+}
+
+html[data-navigation="side"] .homepage:has(#list:target) .top-bar::before,
+html[data-navigation="side"] .homepage:has(#list:target) .site-header-spacer {
+  display: none;
+}
+
+html[data-navigation="side"] .homepage:has(#list:target) .site-navigation {
+  position: static;
+  margin-top: 3.6rem;
+}
+
+html[data-navigation="side"] .homepage #list:target {
+  margin: 2rem 0 0 1.25rem;
+}
+
+html[data-navigation="top"] .homepage #list:target {
+  margin-left: 0;
+}
+
+.homepage #list:target {
+  scroll-margin-top: 100vh;
+}
+
+.homepage #list:target > :not(.caption:has(> .homepage-caption-link)) {
+  display: none;
+}
+
+.homepage #list:target > .caption {
+  margin: 0 0 1em;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.homepage #list:target .homepage-caption-link {
+  padding: 0;
+  text-align: left;
+  max-width: 100%;
+}
+
+.homepage #list:target .homepage-caption-link::after {
+  content: none;
+}
+
+/* Start exhibition titles at the same height as the painting view icon. */
+html[data-navigation="top"] .exhibition-page .site-navigation .exhibition-text-nav.perennial-info-link {
+  margin-top: 1.5rem;
+  padding-top: 0;
+}
+
+/* Reserve the height of the homepage controls, allowing long titles to wrap. */
+html[data-navigation="top"] .exhibition-page:not(.video-page) .site-navigation .exhibition-text-nav.perennial-info-link {
+  min-height: calc(26px + 1rem + 24px);
+  align-content: flex-start;
+}
+
+@media screen and (max-width: 899px) {
+  html[data-navigation="top"] .exhibition-page:not(.video-page) .top-bar {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Match the painting controls and first image while allowing About details to expand. */
+html[data-navigation="top"] .info-page:not(.writing-page) .info-navigation-actions {
+  margin-top: 1.5rem;
+  min-height: calc(26px + 1rem + 24px);
+  align-content: start;
+}
+
+@media screen and (max-width: 899px) {
+  html[data-navigation="top"] .info-page:not(.writing-page) .top-bar {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Reserve the homepage navigation gap and controls above Projects. */
+html[data-navigation="top"] .projects-page > .site-header-spacer {
+  height: calc(var(--compact-header-height, 6rem) + 2rem + 26px + 1rem + 24px);
+}
+
+html[data-navigation="top"] .projects-page > .slide-container2 {
+  margin-top: 0;
 }
