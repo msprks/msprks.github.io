@@ -19,7 +19,8 @@
         <!-- Video navigation temporarily hidden: <a href="video.html">video</a> -->
         <a href="otherprojects.html">projects</a>
         <a href="info.html">about</a>
-        <span class="painting-views" role="group" aria-label="Painting view">
+        <!-- To restore the switch, remove visibility:hidden and restore id="list" on the gallery. -->
+        <span class="painting-views" style="visibility:hidden" role="group" aria-label="Painting view">
           <a href="#top" aria-label="Image view" title="Image view">
             <svg width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <rect x="1" y="1" width="22" height="10"/>
@@ -32,7 +33,7 @@
     </header>
     <div class="site-header-spacer"></div>
 
-    <div class="slide-container" id="list" tabindex="-1">
+    <div class="slide-container" id="painting-gallery">
 
       <div class="homepage-exhibition"><img loading="eager" fetchpriority="high" decoding="async" class="slide homepage-image" alt="Perennial" src="images/exhibitions/aceart/web_02_aceart2-balanced.jpg" srcset="images/mobile/homepage/web_aceart2-balanced-640.jpg 640w, images/exhibitions/aceart/web_02_aceart2-balanced.jpg 1500w" sizes="(max-width: 899px) calc(100vw - 1.5rem), 800px"><a class="homepage-exhibition-link" href="aceart.html" aria-label="View Perennial exhibition">*</a></div>
       <div class="caption"><a class="homepage-caption-link" href="aceart.html"><em>Perennial</em>, 2025</a></div>
