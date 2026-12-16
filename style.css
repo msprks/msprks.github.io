@@ -70,7 +70,7 @@ a:hover {
 }
 
 :where(.top-bar > a:first-child, .site-navigation a):not(:hover):not(:active):not([aria-current="page"]) {
-  color: #808080;
+  color: #999999;
 }
 
 .site-navigation > a:first-child {
@@ -439,7 +439,7 @@ button.info-link {
   margin: 0;
   padding: 0;
   border: 0;
-  color: #a3a3a3;
+  color: #b3b3b3;
   text-align: left;
 }
 
@@ -449,7 +449,7 @@ button.info-link {
   margin-top: 0.5em;
   padding: 0;
   border: 0;
-  color: #a3a3a3;
+  color: #b3b3b3;
 }
 
 #contact-details,
@@ -470,7 +470,7 @@ button.info-link {
   margin-top: 0;
   padding: 0;
   border: 0;
-  color: #a3a3a3;
+  color: #b3b3b3;
 }
 
 #email,
@@ -501,7 +501,7 @@ button.info-link {
   margin: 0;
   padding: 0;
   border: 0;
-  color: #a3a3a3;
+  color: #b3b3b3;
 }
 
 @media screen and (min-width: 900px) {
@@ -1116,7 +1116,7 @@ button.info-link {
 .perennial-info-link a {
   display: inline-block;
   margin-top: 0.25em;
-  color: #a3a3a3;
+  color: #b3b3b3;
 }
 
 .perennial-info-link a:hover {
@@ -1361,7 +1361,7 @@ button.info-link {
   width: 3em;
   height: 1.8em;
   top: -0.45em;
-  background: #a3a3a3;
+  background: #b3b3b3;
   clip-path: none;
   -webkit-mask: var(--arrow-right-mask) center / contain no-repeat;
   mask: var(--arrow-right-mask) center / contain no-repeat;
@@ -2317,7 +2317,7 @@ body .homepage-pair img.site-portrait {
 
 /* Lighten linked captions without changing ordinary artwork caption text. */
 .homepage .homepage-caption-link:not(:hover):not(:focus-visible):not(:active) {
-  color: #a3a3a3;
+  color: #b3b3b3;
 }
 
 /* Underline exhibition text destinations throughout exhibition navigation. */
