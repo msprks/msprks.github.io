@@ -28,6 +28,7 @@ const exhibition = exhibitionDetails[exhibitionSlug];
 if (exhibition) {
   const navigation = document.querySelector('.site-navigation');
   const gallery = document.querySelector('main');
+  const hasPreview = Boolean(gallery.querySelector('img'));
   const exhibitionTitle = exhibition.italic === false ? exhibition.title : `<em>${exhibition.title}</em>`;
   const dateSeparator = exhibition.dateSeparator ?? ', ';
   const galleryName = exhibition.galleryUrl
@@ -36,38 +37,40 @@ if (exhibition) {
 
   navigation.insertAdjacentHTML(
     'beforeend',
-    `<span class="exhibition-text-nav perennial-info-link"><span class="aceart-exhibition-title">${exhibitionTitle}${dateSeparator}${exhibition.year}${exhibition.afterYearComma === false ? '' : ','}</span>${exhibition.gallery ? `<br><span class="exhibition-gallery-name">${galleryName}</span>` : ''}<br class="images-coming-soon-break"><span class="exhibition-status-row"><span class="images-coming-soon">images coming soon</span></span></span>`
+    `<span class="exhibition-text-nav perennial-info-link"><span class="aceart-exhibition-title">${exhibitionTitle}${dateSeparator}${exhibition.year}${exhibition.afterYearComma === false ? '' : ','}</span>${exhibition.gallery ? `<br><span class="exhibition-gallery-name">${galleryName}</span>` : ''}<br class="images-coming-soon-break"><span class="exhibition-status-row"><span class="images-coming-soon">${hasPreview ? 'more images coming soon' : 'images coming soon'}</span></span></span>`
   );
 
-  gallery.classList.add('slide-container', 'exhibition-gallery');
-  gallery.setAttribute('aria-label', `${exhibition.title} exhibition`);
+  if (!hasPreview) {
+    gallery.classList.add('slide-container', 'exhibition-gallery');
+    gallery.setAttribute('aria-label', `${exhibition.title} exhibition`);
 
-  const leftButton = document.createElement('button');
-  leftButton.className = 'gallery-scroll-button gallery-scroll-left';
-  leftButton.type = 'button';
-  leftButton.setAttribute('aria-label', 'Scroll images to the left');
+    const leftButton = document.createElement('button');
+    leftButton.className = 'gallery-scroll-button gallery-scroll-left';
+    leftButton.type = 'button';
+    leftButton.setAttribute('aria-label', 'Scroll images to the left');
 
-  const rightButton = document.createElement('button');
-  rightButton.className = 'gallery-scroll-button gallery-scroll-right';
-  rightButton.type = 'button';
-  rightButton.setAttribute('aria-label', 'Scroll images to the right');
+    const rightButton = document.createElement('button');
+    rightButton.className = 'gallery-scroll-button gallery-scroll-right';
+    rightButton.type = 'button';
+    rightButton.setAttribute('aria-label', 'Scroll images to the right');
 
-  document.body.append(leftButton, rightButton);
+    document.body.append(leftButton, rightButton);
 
-  const updateArrows = () => {
-    leftButton.disabled = gallery.scrollLeft <= 2;
-    rightButton.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
-  };
+    const updateArrows = () => {
+      leftButton.disabled = gallery.scrollLeft <= 2;
+      rightButton.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+    };
 
-  gallery.addEventListener('scroll', updateArrows, { passive: true });
-  window.addEventListener('resize', updateArrows);
-  gallery.addEventListener('load', updateArrows, true);
-  new ResizeObserver(updateArrows).observe(gallery);
-  leftButton.addEventListener('click', () => {
-    gallery.scrollBy({ left: -gallery.clientWidth * 0.8, behavior: 'smooth' });
-  });
-  rightButton.addEventListener('click', () => {
-    gallery.scrollBy({ left: gallery.clientWidth * 0.8, behavior: 'smooth' });
-  });
-  updateArrows();
+    gallery.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    gallery.addEventListener('load', updateArrows, true);
+    new ResizeObserver(updateArrows).observe(gallery);
+    leftButton.addEventListener('click', () => {
+      gallery.scrollBy({ left: -gallery.clientWidth * 0.8, behavior: 'smooth' });
+    });
+    rightButton.addEventListener('click', () => {
+      gallery.scrollBy({ left: gallery.clientWidth * 0.8, behavior: 'smooth' });
+    });
+    updateArrows();
+  }
 }
