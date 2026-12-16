@@ -1,21 +1,9 @@
 (() => {
-  const views = document.querySelectorAll('.painting-views a');
-  function updateView() {
-    const list = location.hash === '#list';
-    views.forEach(link => {
-      if (link.hash === (list ? '#list' : '#top')) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  updateView();
-  window.addEventListener('hashchange', updateView);
-
   const key = 'mesparks-homepage-scroll-position';
   const links = [...document.querySelectorAll('.homepage-exhibition-link, .homepage-caption-link')];
   const imageFor = link => link.closest('.homepage-exhibition')?.querySelector('img') || link.closest('.caption')?.previousElementSibling?.querySelector('img');
   links.forEach(link => {
     link.addEventListener('click', () => {
-      if (location.hash === '#list') return;
       const image = imageFor(link);
       sessionStorage.setItem(key, JSON.stringify({
         y: window.scrollY,
@@ -27,7 +15,6 @@
 
   let stopRestoring = () => {};
   function restore() {
-    if (location.hash === '#list') return;
     const raw = sessionStorage.getItem(key);
     if (raw === null) return;
     let saved;
