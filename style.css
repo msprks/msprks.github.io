@@ -7,6 +7,7 @@
 :root {
   --page-gutter: 0.75rem;
   --caption-size: 0.75rem;
+  --copy-color: #333333;
 }
 
 html,
@@ -297,7 +298,7 @@ button.info-link {
 
 .sundialling-caption {
   margin: 0.5em 0 0 0.5em;
-  color: grey;
+  color: var(--copy-color);
   font-size: var(--caption-size);
 }
 
@@ -376,7 +377,7 @@ button.info-link {
 .about-intro .bio-summary,
 .info-content > p,
 .caption2 {
-  color: grey;
+  color: var(--copy-color);
   font-family: sans-serif;
   line-height: 1.35;
   letter-spacing: normal;
@@ -595,7 +596,7 @@ button.info-link {
   width: 100%;
   max-width: 100%;
   margin-top: 0.75em;
-  color: grey;
+  color: var(--copy-color);
   font-size: var(--caption-size);
   overflow-wrap: break-word;
 }
@@ -672,7 +673,7 @@ button.info-link {
 .caption {
   margin-top: 0.25em;
   margin-bottom: 5em;
-  color: grey;
+  color: var(--copy-color);
   font-size: var(--caption-size);
 }
 
